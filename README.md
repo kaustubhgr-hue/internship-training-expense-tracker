@@ -2,6 +2,8 @@
 
 A React app for keeping track of income and expenses, styled like an old accounting ledger.
 
+**Live:** https://expense-tracker-delta-amber-21.vercel.app
+
 ## Features
 
 - Add income and expenses with a category and date
