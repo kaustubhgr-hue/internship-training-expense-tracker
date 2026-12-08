@@ -1,0 +1,183 @@
+:root {
+  --desk: #e4dccb;
+  --paper: #fbf7ec;
+  --rule: #cfe3d4;
+  --margin-red: #e2a59c;
+  --ink: #1d1d1d;
+  --muted: #7d766a;
+  --red: #c0392b;
+  --green: #2f6b45;
+  --line-h: 32px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 16px;
+}
+
+.desk {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 36px 16px 56px;
+}
+
+.title { margin-bottom: 24px; }
+.title h1 {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
+  font-size: 2.8rem;
+  line-height: 1;
+}
+.title p { color: var(--muted); margin-top: 4px; }
+
+/* ---- ruled paper ---- */
+.page {
+  position: relative;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(90deg, transparent 38px, var(--margin-red) 38px, var(--margin-red) 39px, transparent 39px,
+                    transparent 42px, var(--margin-red) 42px, var(--margin-red) 43px, transparent 43px),
+    repeating-linear-gradient(180deg, transparent 0, transparent calc(var(--line-h) - 1px), var(--rule) calc(var(--line-h) - 1px), var(--rule) var(--line-h));
+  padding: 22px 22px 22px 62px;
+  box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 10px 24px -14px rgba(60, 45, 20, .5);
+}
+
+.top-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+/* ---- balance ---- */
+.balance {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 3px double var(--ink);
+}
+.balance .label { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; color: var(--muted); }
+.balance .amount {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 2.6rem;
+  line-height: 1.15;
+  color: var(--green);
+}
+.balance .amount.neg { color: var(--red); }
+.balance .split { display: flex; gap: 18px; font-size: .95rem; color: var(--green); }
+.balance .split .out { color: var(--red); }
+
+/* ---- form ---- */
+.entry-form { display: flex; flex-direction: column; gap: 14px; }
+.entry-form label { display: flex; flex-direction: column; gap: 2px; font-size: .85rem; color: var(--muted); flex: 1; min-width: 0; }
+.entry-form .row { display: flex; gap: 14px; }
+
+input, select {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--ink);
+  padding: 4px 0;
+  border-radius: 0;
+  outline: none;
+  width: 100%;
+}
+input:focus, select:focus { border-bottom-color: var(--red); }
+
+.type-toggle { display: flex; border: 1.5px solid var(--ink); width: fit-content; }
+.type-toggle button {
+  font: inherit;
+  text-transform: capitalize;
+  background: none;
+  border: none;
+  padding: 4px 16px;
+  cursor: pointer;
+  color: var(--muted);
+}
+.type-toggle button + button { border-left: 1.5px solid var(--ink); }
+.type-toggle button.on { color: var(--paper); }
+.type-toggle button.on.expense { background: var(--red); }
+.type-toggle button.on.income { background: var(--green); }
+
+.add-btn {
+  font: inherit;
+  font-weight: 700;
+  text-transform: capitalize;
+  align-self: flex-start;
+  padding: 8px 22px;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  cursor: pointer;
+}
+.add-btn:hover { background: #3a3a3a; }
+
+/* ---- ledger table ---- */
+.month-filter { width: auto; min-width: 170px; }
+
+.ledger-table { width: 100%; border-collapse: collapse; }
+.ledger-table th, .ledger-table td {
+  height: var(--line-h);
+  padding: 0 8px 0 0;
+  text-align: left;
+  font-weight: 400;
+}
+.ledger-table th {
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--muted);
+}
+.ledger-table td:first-child { white-space: nowrap; }
+.ledger-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ledger-table td.num { color: var(--green); }
+.ledger-table td.out { color: var(--red); }
+.ledger-table tfoot td {
+  font-weight: 700;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 3px double var(--ink);
+}
+
+.empty { color: var(--muted); font-style: italic; line-height: var(--line-h); }
+
+@media (max-width: 760px) {
+  .top-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .desk { padding-top: 24px; }
+  .title h1 { font-size: 2.2rem; }
+  .page {
+    padding: 18px 14px 18px 40px;
+    background-image:
+      linear-gradient(90deg, transparent 24px, var(--margin-red) 24px, var(--margin-red) 25px, transparent 25px,
+                      transparent 28px, var(--margin-red) 28px, var(--margin-red) 29px, transparent 29px),
+      repeating-linear-gradient(180deg, transparent 0, transparent calc(var(--line-h) - 1px), var(--rule) calc(var(--line-h) - 1px), var(--rule) var(--line-h));
+  }
+  .entry-form .row { flex-direction: column; }
+  .balance .amount { font-size: 2.1rem; }
+  .ledger-table { font-size: .88rem; }
+}
